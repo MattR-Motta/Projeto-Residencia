@@ -10,7 +10,7 @@ function App() {
   return (
     <ProvedorTema>
       <BrowserRouter>
-        <div className="app">
+        <div className="app tema-suportado">
           <AppRoutes />
           <EduGestIA />
           <BotaoTema />
