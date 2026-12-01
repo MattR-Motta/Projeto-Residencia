@@ -1,3 +1,4 @@
+
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import '../styles/login.css'
@@ -13,6 +14,13 @@ function Login() {
   const [lembrar, setLembrar] = useState(false)
   const [erro, setErro] = useState('')
   const [mensagem, setMensagem] = useState('')
+
+  const acessosDemonstrativos = [
+    { perfil: 'Gestor', email: 'gestor@edugest.com', senha: '123456' },
+    { perfil: 'Coordenador', email: 'coordenador@edugest.com', senha: '123456' },
+    { perfil: 'Docente', email: 'docente@edugest.com', senha: '123456' },
+    { perfil: 'Responsável', email: 'responsavel@edugest.com', senha: '123456' },
+  ]
 
   function handleSubmit(event) {
     event.preventDefault()
@@ -55,6 +63,13 @@ function Login() {
   function handleEsqueciSenha() {
     setMensagem('A recuperação de senha estará disponível quando a autenticação real for implementada.')
     setErro('')
+  }
+
+  function selecionarAcesso(acesso) {
+    setEmail(acesso.email)
+    setSenha(acesso.senha)
+    setErro('')
+    setMensagem('')
   }
 
   return (
@@ -158,6 +173,76 @@ function Login() {
 
             <button type="submit" className="login-submit">Entrar no sistema</button>
           </form>
+
+          <section
+            aria-labelledby="acessos-demonstracao-titulo"
+            style={{
+              marginTop: '28px',
+              padding: '18px',
+              background: '#f8faf9',
+              border: '1px solid #e2e8e5',
+              borderRadius: '12px',
+            }}
+          >
+            <div style={{ marginBottom: '14px' }}>
+              <h3
+                id="acessos-demonstracao-titulo"
+                style={{ margin: '0 0 5px', color: '#182235', fontSize: '15px', fontWeight: 750 }}
+              >
+                Acessos para demonstração
+              </h3>
+              <p style={{ margin: 0, color: '#64748b', fontSize: '12px', lineHeight: 1.5 }}>
+                Utilize uma das contas abaixo para testar cada perfil do EduGest.
+              </p>
+            </div>
+
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '10px' }}>
+              {acessosDemonstrativos.map((acesso) => (
+                <div
+                  key={acesso.perfil}
+                  style={{
+                    minWidth: 0,
+                    padding: '11px',
+                    background: '#ffffff',
+                    border: '1px solid #e2e8e5',
+                    borderRadius: '9px',
+                  }}
+                >
+                  <strong style={{ display: 'block', marginBottom: '7px', color: '#087a34', fontSize: '13px' }}>
+                    {acesso.perfil}
+                  </strong>
+                  <span style={{ display: 'block', overflowWrap: 'anywhere', color: '#334155', fontSize: '11px' }}>
+                    <strong>E-mail:</strong> {acesso.email}
+                  </span>
+                  <span style={{ display: 'block', marginTop: '3px', color: '#334155', fontSize: '11px' }}>
+                    <strong>Senha:</strong> {acesso.senha}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => selecionarAcesso(acesso)}
+                    style={{
+                      width: '100%',
+                      marginTop: '9px',
+                      padding: '7px 8px',
+                      color: '#087a34',
+                      background: '#eff8f1',
+                      border: '1px solid #cce8d2',
+                      borderRadius: '6px',
+                      fontSize: '11px',
+                      fontWeight: 650,
+                      cursor: 'pointer',
+                    }}
+                  >
+                    Usar este acesso
+                  </button>
+                </div>
+              ))}
+            </div>
+
+            <p style={{ margin: '12px 0 0', color: '#64748b', fontSize: '11px', lineHeight: 1.5 }}>
+              Todas as contas demonstrativas utilizam a senha 123456.
+            </p>
+          </section>
         </div>
       </section>
     </main>
